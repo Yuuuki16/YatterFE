@@ -8,18 +8,9 @@ import {
   parseUsernameCookieValue,
   toAuthenticationHeader,
 } from "@/lib/authCookie";
+import { ProfileActionButton } from "@/components/ProfileActionButton";
+import type { User } from "@/types/user";
 
-
-type User = {
-  id: number;
-  username: string;
-  display_name: string;
-  note: string;
-  avatar: string;
-  header: string;
-  followers_count: number;
-  following_count: number;
-};
 
 type PageProps = {
   params: Promise<{ username: string }>;
