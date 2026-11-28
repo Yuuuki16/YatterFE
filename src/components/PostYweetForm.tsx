@@ -69,7 +69,6 @@ type PostYweetFormProps = {
           // 成功・失敗どちらでも送信中フラグを戻す
           setIsSubmitting(false);
         }
-         
       };
   
     return (
@@ -83,7 +82,7 @@ type PostYweetFormProps = {
           value={content}
           onChange={(e) => setContent(e.target.value)}
         />
-        {error && <p className="text-sm text-red-500"></p>}
+        {error && <p className="text-sm text-red-500">{error}</p>}
         <div className="flex justify-end">
           <Button type="submit" disabled={isSubmitting}>
             投稿する
