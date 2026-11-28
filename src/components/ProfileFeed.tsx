@@ -14,7 +14,6 @@ type ProfileFeedProps = {
 export function ProfileFeed({ initialYweets }: ProfileFeedProps) {
 
     const { user, getAuthenticationHeader } = useAuth();
-    const isLoggedIn = !!user;
     const [yweets, setYweets] = useState<Yweet[]>(initialYweets);
     const [deletingId, setDeletingId] = useState<number | null>(null);
     const isOpen = deletingId !== null;
