@@ -30,15 +30,6 @@ export default async function UserPage({ params }: PageProps) {
   const userRes = await fetch(`${baseUrl}/v1/users/${username}`, {
     cache: "no-store",
   });
-  const yweetRes = await fetch(`${baseUrl}/v1/users/${username}/yweets`, {
-    cache: "no-store",
-  });
-
-  const yweets = (await yweetRes.json()) as Yweet[];
-
-  // 確認する（ターミナルに出る）
-  console.log(username, userRes.status);
-  console.log(yweets);
 
   // ...
   if (userRes.status === 404) {
@@ -62,8 +53,14 @@ export default async function UserPage({ params }: PageProps) {
 
   const cookieStore = await cookies();
   const loginUsername = parseUsernameCookieValue(
-  cookieStore.get(AUTH_COOKIE_KEY)?.value
-);
+    cookieStore.get(AUTH_COOKIE_KEY)?.value
+  );
+  const yweetRes = await fetch(`${baseUrl}/v1/users/${username}/yweets`, {
+    cache: "no-store",
+  });
+
+  const yweets = (await yweetRes.json()) as Yweet[];
+
   let isFollowing = false;
 
   if (loginUsername && loginUsername !== username) {
