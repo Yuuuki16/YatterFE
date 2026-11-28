@@ -7,8 +7,6 @@ type ProfileActionButtonProps = {
   initialFollowing: boolean;
 };
 
-
-
 export function ProfileActionButton({
   username,
   initialFollowing,
@@ -21,28 +19,30 @@ export function ProfileActionButton({
     return null;
   }
 
-  // ...
   async function handleClick() {
-  const authentication = getAuthenticationHeader();
-  if (!authentication) return;
+    const authentication = getAuthenticationHeader();
+    if (!authentication) return;
 
-  const action = isFollowing ? "unfollow" : "follow";
-  setIsSubmitting(true);
-  try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/users/${username}/${action}`,
-      {
-        method: "POST",
-        headers: {
-          Authentication: authentication,
+    const action = isFollowing ? "unfollow" : "follow";
+    setIsSubmitting(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/v1/users/${username}/${action}`,
+        {
+          method: "POST",
+          headers: {
+            Authentication: authentication,
+          },
         },
-      }
-    );
-    if (!res.ok) return;
-    const relationship = (await res.json()) as Relationship;
-    setIsFollowing(relationship.following);
-  } finally {
-    setIsSubmitting(false);
+      );
+      if (!res.ok) return;
+
+      const relationship = (await res.json()) as Relationship;
+      setIsFollowing(relationship.following);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
-}
+
+  // return (<button ...>) が入る想定
 }
