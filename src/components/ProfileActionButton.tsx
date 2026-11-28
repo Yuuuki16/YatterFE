@@ -6,11 +6,13 @@ import { Button } from "@/components/Button";
 type ProfileActionButtonProps = {
   username: string;
   initialFollowing: boolean;
+  onFollowChange?: (following: boolean) => void;
 };
 
 export function ProfileActionButton({
   username,
   initialFollowing,
+  onFollowChange,
 }: ProfileActionButtonProps) {
   const { user, getAuthenticationHeader } = useAuth();
   const [isFollowing, setIsFollowing] = useState(initialFollowing);
@@ -40,6 +42,7 @@ export function ProfileActionButton({
 
       const relationship = (await res.json()) as Relationship;
       setIsFollowing(relationship.following);
+      onFollowChange?.(relationship.following);
     } finally {
       setIsSubmitting(false);
     }

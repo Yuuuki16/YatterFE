@@ -10,6 +10,7 @@ import {
 } from "@/lib/authCookie";
 import { ProfileActionButton } from "@/components/ProfileActionButton";
 import type { User } from "@/types/user";
+import { ProfileHeader } from "@/components/ProfileHeader";
 
 
 type PageProps = {
@@ -82,58 +83,11 @@ export default async function UserPage({ params }: PageProps) {
   }
 
   return (
+    <>
+    <ProfileHeader user={user} initialFollowing={isFollowing} />
     <Timeline>
-      <div className="border-b border-gray-200">
-        {user.header ? (
-          <img
-            src={user.header}
-            alt=""
-            className="h-36 w-full object-cover"
-          />
-        ) : (
-          <div className="h-36 w-full bg-gray-200" />
-        )}
-        <div className="px-4 pb-4">
-          <img
-            src={
-              user.avatar && user.avatar.length > 0
-                ? user.avatar
-                : "/avatar-default.svg"
-            }
-            alt=""
-            width={80}
-            height={80}
-            className="-mt-10 h-20 w-20 rounded-full border-4 border-white object-cover"
-          />
-          <p className="mt-2 text-xl font-bold text-gray-900">
-            {user.display_name || `@${user.username}`}
-          </p>
-          <p className="text-sm text-gray-500">@{user.username}</p>
-          {user.note ? (
-            <p className="mt-3 whitespace-pre-wrap break-words text-sm text-gray-800">
-              {user.note}
-            </p>
-          ) : null}
-          <p className="mt-3 text-sm text-gray-500">
-            <span className="font-bold text-gray-900">
-              {user.following_count}
-            </span>{" "}
-            フォロー
-            <span className="ml-4 font-bold text-gray-900">
-              {user.followers_count}
-            </span>{" "}
-            フォロワー
-          </p>
-          // src/app/users/[username]/page.tsx
-
-          <ProfileActionButton
-            username={user.username}
-            initialFollowing={isFollowing}
-          />
-          
-        </div>
-      </div>
       <ProfileFeed initialYweets={yweets} />    
     </Timeline>
+    </>
   );
 }
