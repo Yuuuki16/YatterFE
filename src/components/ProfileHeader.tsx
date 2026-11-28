@@ -54,7 +54,7 @@ export function ProfileHeader({ user, initialFollowing }: ProfileHeaderProps) {
           </span>{" "}
           フォロー
           <span className="ml-4 font-bold text-gray-900">
-            {user.followers_count}
+            {followersCount}
           </span>{" "}
           フォロワー
         </p>
