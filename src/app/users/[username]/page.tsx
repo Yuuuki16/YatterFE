@@ -84,9 +84,10 @@ export default async function UserPage({ params }: PageProps) {
 
   return (
     <>
-    <ProfileHeader user={user} initialFollowing={isFollowing} />
+    
     <Timeline>
-      <ProfileFeed initialYweets={yweets} />    
+      <ProfileHeader user={user} initialFollowing={isFollowing} />
+      <ProfileFeed initialYweets={yweets} />
     </Timeline>
     </>
   );
