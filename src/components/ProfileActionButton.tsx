@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { useAuth } from "@/auth/AuthProvider";
+
 type ProfileActionButtonProps = {
   username: string;
   initialFollowing: boolean;
