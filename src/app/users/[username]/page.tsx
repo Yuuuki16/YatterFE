@@ -25,6 +25,13 @@ type PageProps = {
   params: Promise<{ username: string }>;
 };
 
+type Relationship = {
+  id: number;
+  following: boolean;
+  followed_by: boolean;
+};
+
+
 export default async function UserPage({ params }: PageProps) {
   const { username } = await params;
   const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -65,6 +72,23 @@ export default async function UserPage({ params }: PageProps) {
   const loginUsername = parseUsernameCookieValue(
   cookieStore.get(AUTH_COOKIE_KEY)?.value
 );
+  let isFollowing = false;
+
+  if (loginUsername && loginUsername !== username) {
+    const relationshipRes = await fetch(
+      `${baseUrl}/v1/users/relationships?username=${encodeURIComponent(username)}`,
+      {
+        cache: "no-store",
+        headers: {
+          Authentication: toAuthenticationHeader(loginUsername),
+        },
+      }
+    );
+    if (relationshipRes.ok) {
+      const relationships = (await relationshipRes.json()) as Relationship[];
+      isFollowing = relationships[0]?.following ?? false;
+    }
+  }
 
   return (
     <Timeline>
@@ -109,6 +133,13 @@ export default async function UserPage({ params }: PageProps) {
             </span>{" "}
             フォロワー
           </p>
+          // src/app/users/[username]/page.tsx
+
+          <ProfileActionButton
+            username={user.username}
+            initialFollowing={isFollowing}
+          />
+          
         </div>
       </div>
       <ProfileFeed initialYweets={yweets} />    
