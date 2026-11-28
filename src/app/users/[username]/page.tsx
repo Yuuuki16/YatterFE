@@ -25,7 +25,7 @@ type PageProps = {
   params: Promise<{ username: string }>;
 };
 
-type Relationship = {
+export type Relationship = {
   id: number;
   following: boolean;
   followed_by: boolean;
