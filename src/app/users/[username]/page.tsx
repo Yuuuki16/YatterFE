@@ -8,7 +8,6 @@ import {
   parseUsernameCookieValue,
   toAuthenticationHeader,
 } from "@/lib/authCookie";
-import { ProfileActionButton } from "@/components/ProfileActionButton";
 import type { User } from "@/types/user";
 import { ProfileHeader } from "@/components/ProfileHeader";
 
