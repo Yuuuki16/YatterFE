@@ -28,6 +28,7 @@ export function ProfileHeader({ user, initialFollowing }: ProfileHeaderProps) {
         <div className="h-36 w-full bg-gray-200" />
       )}
       <div className="px-4 pb-4">
+        <div className="flex items-start justify-between">
         <img
           src={
             user.avatar && user.avatar.length > 0
@@ -39,6 +40,14 @@ export function ProfileHeader({ user, initialFollowing }: ProfileHeaderProps) {
           height={80}
           className="-mt-10 h-20 w-20 rounded-full border-4 border-white object-cover"
         />
+        <div className="pt-3">
+        <ProfileActionButton
+        username={user.username}
+        initialFollowing={initialFollowing}
+        onFollowChange={handleFollowChange}
+        />
+        </div>
+        </div>
         <p className="mt-2 text-xl font-bold text-gray-900">
           {user.display_name || `@${user.username}`}
         </p>
@@ -59,14 +68,8 @@ export function ProfileHeader({ user, initialFollowing }: ProfileHeaderProps) {
           フォロワー
         </p>
       </div>
-      {/* 08 のヘッダー JSX をそのまま置く */}
 
-      {/* ボタンには onFollowChange を足す */}
-      <ProfileActionButton
-        username={user.username}
-        initialFollowing={initialFollowing}
-        onFollowChange={handleFollowChange}
-      />
+
 
       {/* フォロワー数は {user.followers_count} ではなく {followersCount} にする */}
     </div>
