@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { useAuth } from "@/auth/AuthProvider";
 import type { Relationship } from "@/app/users/[username]/page";
