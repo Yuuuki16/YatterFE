@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "@/auth/AuthProvider";
 import type { Relationship } from "@/app/users/[username]/page";
+import { Button } from "@/components/Button";
 
 type ProfileActionButtonProps = {
   username: string;
@@ -44,5 +45,24 @@ export function ProfileActionButton({
     }
   }
 
-  // return (<button ...>) が入る想定
+  // src/components/ProfileActionButton.tsx
+
+if (isFollowing) {
+  return (
+    <Button
+      type="button"
+      className="border border-gray-300 !bg-white !text-gray-900 hover:!bg-gray-50"
+      disabled={isSubmitting}
+      onClick={handleClick}
+    >
+      フォロー中
+    </Button>
+  );
+}
+
+return (
+  <Button type="button" disabled={isSubmitting} onClick={handleClick}>
+    フォロー
+  </Button>
+);
 }
