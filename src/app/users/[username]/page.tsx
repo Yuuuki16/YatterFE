@@ -2,6 +2,13 @@ import { Timeline } from "@/components/Timeline";
 import Link from "next/link";
 import type { Yweet } from "@/types/yweet";
 import { ProfileFeed } from "@/components/ProfileFeed";
+import { cookies } from "next/headers";
+import {
+  AUTH_COOKIE_KEY,
+  parseUsernameCookieValue,
+  toAuthenticationHeader,
+} from "@/lib/authCookie";
+
 
 type User = {
   id: number;
@@ -53,6 +60,11 @@ export default async function UserPage({ params }: PageProps) {
   }
 
   const user = (await userRes.json()) as User;
+
+  const cookieStore = await cookies();
+  const loginUsername = parseUsernameCookieValue(
+  cookieStore.get(AUTH_COOKIE_KEY)?.value
+);
 
   return (
     <Timeline>
